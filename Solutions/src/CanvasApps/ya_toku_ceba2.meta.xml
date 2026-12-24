@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<CanvasApp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name>ya_toku_ceba2</Name>
+  <AppVersion>2022-03-16T11:27:21Z</AppVersion>
+  <Status>Ready</Status>
+  <CreatedByClientVersion>3.22022.23.0</CreatedByClientVersion>
+  <MinClientVersion>3.22022.23.0</MinClientVersion>
+  <Tags>{"primaryDeviceWidth":"1366","primaryDeviceHeight":"768","sienaVersion":"78031a18-068b-44e3-b411-a90a258199b6","deviceCapabilities":"","supportsPortrait":"true","supportsLandscape":"true","primaryFormFactor":"Tablet","publisherVersion":"3.22022.23","minimumRequiredApiVersion":"2.2.0","hasComponent":"false","hasUnlockedComponent":"false","isUnifiedRootApp":"false"}</Tags>
+  <IsCdsUpgraded>0</IsCdsUpgraded>
+  <GalleryItemId xsi:nil="true"></GalleryItemId>
+  <BackgroundColor>RGBA(0,176,240,1)</BackgroundColor>
+  <DisplayName>Toku</DisplayName>
+  <Description xsi:nil="true"></Description>
+  <CommitMessage xsi:nil="true"></CommitMessage>
+  <Publisher xsi:nil="true"></Publisher>
+  <AuthorizationReferences>[]</AuthorizationReferences>
+  <ConnectionReferences>{"a0cd4523-6c45-43ec-8b5e-4420db17945f":{"id":"/providers/microsoft.powerapps/apis/shared_sharepointonline","displayName":"SharePoint","iconUri":"https://connectoricons-prod.azureedge.net/releases/v1.0.1559/1.0.1559.2722/sharepointonline/icon.png","dataSources":["Tokujo","Tokusa"],"dependencies":[],"dependents":[],"parameterHints":{},"parameterHintsV2":{},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{"https://yappf.sharepoint.com/sites/ColumnsTestTeam":{"dataSources":{"Tokujo":{"tableName":"e9bd8694-a8d3-47db-aa91-90174a6e5252"},"Tokusa":{"tableName":"40fcf27e-e324-45e1-9d50-a6d2c9cd82b5"}}}},"apiTier":"Standard","actions":["providers/PowerPlatform.Governance/Operations/Read"]},"4ee6dcd0-84d8-477c-aa95-5bf77a47b2f1":{"id":"/providers/microsoft.powerapps/apis/shared_office365users","displayName":"Office 365 ユーザー","iconUri":"https://connectoricons-prod.azureedge.net/releases/v1.0.1559/1.0.1559.2722/office365users/icon.png","dataSources":["Office365ユーザー"],"dependencies":[],"dependents":[],"parameterHints":{},"parameterHintsV2":{},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Standard","actions":["SearchUserV2","MyProfileV2","UserPhotoV2"]},"f11e6100-1972-415f-b704-7e6af9f48e2c":{"id":"/providers/microsoft.powerapps/apis/shared_office365groups","displayName":"Office 365 グループ","iconUri":"https://connectoricons-prod.azureedge.net/releases/v1.0.1538/1.0.1538.2619/office365groups/icon.png","dataSources":["Office365グループ"],"dependencies":[],"dependents":[],"parameterHints":{},"parameterHintsV2":{},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Standard","actions":["ListOwnedGroups"]},"249f78aa-3b33-48a7-ad8b-a44c96a2b044":{"id":"/providers/microsoft.powerapps/apis/shared_logicflows","displayName":"ロジック フロー","iconUri":"https://connectoricons-prod.azureedge.net/releases/v1.0.1534/1.0.1534.2605/logicflows/icon.png","dataSources":["GetMyImage"],"dependencies":["700965f0-89f4-46e9-a3c5-958c7ccb54e0"],"dependents":[],"parameterHints":{"workflowName":{"value":"7db6f65f-4ba3-4488-8b40-456f5bfab722"},"workflowEntityId":{"value":"14f485bc-b59b-ec11-b400-0022486239d0"},"700965f0-89f4-46e9-a3c5-958c7ccb54e0":{"value":"shared_sharepointonline_1"}},"parameterHintsV2":{"workflowName":{"value":"7db6f65f-4ba3-4488-8b40-456f5bfab722"},"workflowEntityId":{"value":"14f485bc-b59b-ec11-b400-0022486239d0"},"shared_sharepointonline_1":{"value":"700965f0-89f4-46e9-a3c5-958c7ccb54e0"}},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Standard","actions":["Run"]},"700965f0-89f4-46e9-a3c5-958c7ccb54e0":{"id":"/providers/microsoft.powerapps/apis/shared_sharepointonline","displayName":"SharePoint","iconUri":"https://connectoricons-prod.azureedge.net/releases/v1.0.1559/1.0.1559.2722/sharepointonline/icon.png","dataSources":[],"dependencies":[],"dependents":["249f78aa-3b33-48a7-ad8b-a44c96a2b044"],"parameterHints":{},"parameterHintsV2":{},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Standard","actions":["providers/PowerPlatform.Governance/Operations/Read"]}}</ConnectionReferences>
+  <DatabaseReferences>{}</DatabaseReferences>
+  <AppComponents>[]</AppComponents>
+  <AppComponentDependencies>[]</AppComponentDependencies>
+  <CanConsumeAppPass>1</CanConsumeAppPass>
+  <CanvasAppType>0</CanvasAppType>
+  <BypassConsent>0</BypassConsent>
+  <AdminControlBypassConsent>0</AdminControlBypassConsent>
+  <EmbeddedApp xsi:nil="true"></EmbeddedApp>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <CdsDependencies>{"cdsdependencies":[]}</CdsDependencies>
+  <IsCustomizable>1</IsCustomizable>
+  <BackgroundImageUri>/CanvasApps/ya_toku_ceba2_BackgroundImageUri</BackgroundImageUri>
+  <DocumentUri>/CanvasApps/ya_toku_ceba2_DocumentUri.msapp</DocumentUri>
+</CanvasApp>
