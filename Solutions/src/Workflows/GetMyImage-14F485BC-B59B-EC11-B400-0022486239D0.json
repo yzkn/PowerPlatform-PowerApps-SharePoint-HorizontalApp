@@ -1,0 +1,196 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_sharepointonline_1": {
+        "runtimeSource": "invoker",
+        "connection": {
+          "connectionReferenceLogicalName": "ya_sharedsharepointonline_a1c85"
+        },
+        "api": {
+          "name": "shared_sharepointonline"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "df64516c-3363-47c7-8f5d-715c752e499e"
+          },
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "SiteUrl",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "サイトURLを指定してください",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_1": {
+                  "title": "ListName",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "リスト名を指定してください",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_2": {
+                  "title": "ItemID",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "IDを指定してください",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text",
+                "text_1",
+                "text_2"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "画像の_URL_を求める": {
+          "type": "Scope",
+          "runAfter": {},
+          "actions": {
+            "SharePoint_に_HTTP_要求を送信します": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "ed5e2d6b-92e5-4525-8eee-d35f7604a2fb"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_sharepointonline_1",
+                  "operationId": "HttpRequest",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                },
+                "parameters": {
+                  "dataset": "@triggerBody()['text']",
+                  "parameters/method": "GET",
+                  "parameters/uri": "_api/web/lists/GetByTitle('@{encodeUriComponent(replace(triggerBody()['text_1'], '''', ''''''))}')/items(@{int(triggerBody()['text_2'])})"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "画像の列を読み取る": {
+              "type": "Compose",
+              "runAfter": {
+                "SharePoint_に_HTTP_要求を送信します": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": "@json(if(empty(body('SharePoint_に_HTTP_要求を送信します')?['d']?['MyImage']), '{}', body('SharePoint_に_HTTP_要求を送信します')?['d']?['MyImage']))"
+            },
+            "画像の_URL_を組み立てる": {
+              "type": "Compose",
+              "runAfter": {
+                "画像の列を読み取る": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": "@if(empty(outputs('画像の列を読み取る')?['serverRelativeUrl']), '', concat(outputs('画像の列を読み取る')?['serverUrl'], outputs('画像の列を読み取る')?['serverRelativeUrl']))"
+            }
+          }
+        },
+        "PowerApp_または_Flow_に応答する": {
+          "runAfter": {
+            "画像の_URL_を求める": [
+              "Succeeded"
+            ]
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "imageurl": "@{outputs('画像の_URL_を組み立てる')}",
+              "error": ""
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "imageurl": {
+                  "title": "ImageURL",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "error": {
+                  "title": "Error",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "失敗の理由を応答する": {
+          "runAfter": {
+            "画像の_URL_を求める": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "imageurl": "",
+              "error": "@if(equals(outputs('SharePoint_に_HTTP_要求を送信します')?['statusCode'], 404), 'リストまたは項目が見つかりません。', if(or(equals(outputs('SharePoint_に_HTTP_要求を送信します')?['statusCode'], 401), equals(outputs('SharePoint_に_HTTP_要求を送信します')?['statusCode'], 403)), 'リストを参照する権限がありません。', '画像を取得できませんでした。フローの実行履歴を確認してください。'))"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "imageurl": {
+                  "title": "ImageURL",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "error": {
+                  "title": "Error",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "失敗として終了する": {
+          "type": "Terminate",
+          "runAfter": {
+            "失敗の理由を応答する": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "runStatus": "Failed",
+            "runError": {
+              "code": "GetMyImageFailed",
+              "message": "画像の取得に失敗しました。SharePoint への要求の結果を確認してください。"
+            }
+          }
+        }
+      }
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}
